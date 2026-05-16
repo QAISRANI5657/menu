@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Urban Flame Kitchen
+
+A premium one-page restaurant menu website built with Next.js, Tailwind CSS, and Framer Motion. Designed as a portfolio piece for restaurant and café client demos.
+
+## Features
+
+- Full-screen hero with animated CTAs
+- About section with chef highlight and brand pillars
+- Animated menu with category filters (Starters, Mains, Burgers, Desserts, Drinks)
+- Featured signature dishes with Chef's Special badges
+- Reservation form with client-side validation
+- Testimonials, gallery with lightbox, and contact section
+- Sticky blur navbar, loading screen, scroll reveal animations
+- Fully responsive, SEO-optimized
+
+## Tech Stack
+
+- **Next.js 16** (App Router, TypeScript)
+- **Tailwind CSS v4**
+- **Framer Motion**
+- **Lucide React**
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repo to GitHub
+2. Import the project at [vercel.com](https://vercel.com)
+3. Deploy — no extra configuration required
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to GitHub Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Set your repository name in `next.config.ts` (`GITHUB_REPO` env var, default: `menu`)
+2. Install cross-env: `npm install -D cross-env`
+3. Build: `npm run build:gh-pages`
+4. Deploy the `out/` folder to GitHub Pages (e.g. via GitHub Actions or `gh-pages` branch)
 
-## Deploy on Vercel
+For a project site at `https://username.github.io/menu/`, the static export uses the correct `basePath`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/              # Layout, page, global styles
+├── components/
+│   ├── layout/       # Navbar, Footer, LoadingScreen, MobileMenu
+│   ├── sections/     # Hero, About, Menu, Featured, Booking, etc.
+│   └── ui/           # Reusable UI components
+├── data/             # Menu items, testimonials, site config
+└── lib/              # Utilities and constants
+```
+
+## Customization
+
+- **Brand copy & contact:** `src/data/site.ts`
+- **Menu items:** `src/data/menu.ts`
+- **Featured dishes:** `src/data/featured.ts`
+- **Images:** Replace Unsplash URLs in data files with your own
+
+## License
+
+MIT — free to use for portfolio and client projects.
